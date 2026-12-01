@@ -3,7 +3,7 @@
 
 #include "algorithms.hpp"
 
-void printAlgorithmChoosingText() {
+void printAlgorithmChoosingText(std::string& sysMessage) {
 
     std::cout << "================================\n"
               << "Escolha um algoritmo para testar\n"
@@ -13,9 +13,12 @@ void printAlgorithmChoosingText() {
          << "  [1] FCFS (First Come, First Served)\n"
          << "  [2] SSTF (Shortest Seek Time First)\n"
          << "  [3] SCAN (Algoritmo do Elevador)\n"
-         << "  [4] C-SCAN (SCAN Circular)\n\n"
-         << "Digite a opção desejada e pressione [ENTER]\n" << std::endl;
+         << "  [4] C-SCAN (SCAN Circular)\n"
+         << "  [5] Voltar à tela anterior\n\n"
+         << "Digite a opção desejada e pressione [ENTER]\n";
 
+    std::cout << sysMessage << std::endl;
+    sysMessage = "";
 }
 
 void printQueue(std::vector<int> queue) {
@@ -45,6 +48,9 @@ int chooseAlgorithm(std::string choice) {
     else if (choice == "4") {
         return 4;
     }
+    else if (choice == "5") {
+        return 5;
+    }
     else {
         return 0;
     }
@@ -65,43 +71,83 @@ void gatherData(int &startingPosition, int& requestAmount, std::vector<int>& req
     }
 }
 
+void showResult(std::vector<int> finalQueue, int totalDistance) {
+    std::cout << "==============================================\n\n"
+              << "Ordem final de processamento: [";
+
+    for (int i = 0; i < finalQueue.size(); ++i) {
+        std::cout << " " << finalQueue[i];
+
+        if (i != (finalQueue.size() - 1)) {
+            std::cout << ",";
+        }
+
+    }
+    std::cout << " ]" << std::endl;
+
+    std::cout << "\nDistância total percorrida pelo cabeçote: " << totalDistance << std::endl;
+
+    std::cout << "\nPressione [ENTER] para retornar." << std::endl;
+    std::string buffer;
+    getline(std::cin, buffer);
+    getline(std::cin, buffer);
+}
+
 void customTestSuite() {
 
-    printAlgorithmChoosingText();
-    std::string input {""};
-    getline(std::cin, input);
-    int choice = chooseAlgorithm(input);
+    bool testingLoop {true};
+    std::string sysMessage {""};
 
-    std::vector<int> requests;
-    int startingPosition {};
-    int requestAmount {};
+    while (testingLoop == true) {
+        printAlgorithmChoosingText(sysMessage);
+        std::string input {""};
+        getline(std::cin, input);
+        int choice = chooseAlgorithm(input);
 
-    switch (choice)
-    {
-    case 1:
-        gatherData(startingPosition, requestAmount, requests);
-        // fcfs();
-        break;
-    
-    case 2:
-        gatherData(startingPosition, requestAmount, requests);
-        // sstf();
-        break;
-    
-    case 3:
-        gatherData(startingPosition, requestAmount, requests);
-        // scan();
-        break;
-    
-    case 4:
-        gatherData(startingPosition, requestAmount, requests);
-        // c_scan();
-        break;
-    
-    default:
-        break;
+        std::vector<int> requests;
+        std::vector<int> finalQueue;
+        int startingPosition {};
+        int requestAmount {};
+        int totalDistance = 0;
+
+        switch (choice)
+        {
+        case 1:
+            gatherData(startingPosition, requestAmount, requests);
+            finalQueue = fcfs(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 2:
+            gatherData(startingPosition, requestAmount, requests);
+            finalQueue = sstf(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 3:
+            gatherData(startingPosition, requestAmount, requests);
+            finalQueue = scan(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 4:
+            gatherData(startingPosition, requestAmount, requests);
+            finalQueue = c_scan(requests, startingPosition, totalDistance);
+            showResult(finalQueue, totalDistance);
+            break;
+        
+        case 5:
+            testingLoop = false;
+            break;
+
+        default:
+            sysMessage = "Opção inválida. Tente novamente.\n";
+            break;
+        }
+
+        requests.clear();
+        finalQueue.clear();
     }
-
 }
 
 #endif
