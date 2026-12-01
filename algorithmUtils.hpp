@@ -22,7 +22,7 @@ void printAlgorithmChoosingText(std::string& sysMessage) {
 }
 
 void printQueue(std::vector<int> queue) {
-    std::cout << "Fila atual: [";
+    std::cout << "Ordem de chegada das solicitações: [";
 
     for (int i = 0; i < queue.size(); ++i) {
         std::cout << " " << queue[i];
