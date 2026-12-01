@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 
+// First Come, First Served
 std::vector<int> fcfs(std::vector<int> requests, int startingPosition, int& totalDistance) {
 
     std::vector<int> queue;
@@ -13,6 +14,7 @@ std::vector<int> fcfs(std::vector<int> requests, int startingPosition, int& tota
     return queue;
 }
 
+// Shortest Seek Time First
 std::vector<int> sstf(std::vector<int> requests, int startingPosition, int& totalDistance) {
 
     std::vector<int> queue;
@@ -22,6 +24,7 @@ std::vector<int> sstf(std::vector<int> requests, int startingPosition, int& tota
     return queue;
 }
 
+// Algoritmo do Elevador
 std::vector<int> scan(std::vector<int> requests, int startingPosition, int& totalDistance) {
 
     std::vector<int> queue;
@@ -31,6 +34,7 @@ std::vector<int> scan(std::vector<int> requests, int startingPosition, int& tota
     return queue;
 }
 
+// SCAN Circular
 std::vector<int> c_scan(std::vector<int> requests, int startingPosition, int& totalDistance) {
 
     std::vector<int> queue;
