@@ -7,8 +7,8 @@ void printIntroScreen() {
          << "=================================================" << endl;
 
     cout << "\n"
-         << "  [1] Testes fixos nº 1\n"
-         << "  [2] Testes fixos nº 2\n"
+         << "  [1] Testes fixos nº 1 (ainda não implementado)\n"
+         << "  [2] Testes fixos nº 2 (ainda não implementado)\n"
          << "  [3] Insira seus próprios dados!\n"
          << "  [4] Fechar o programa\n\n"
          << "Digite a opção desejada e pressione [ENTER]\n" << endl;
