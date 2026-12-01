@@ -1,8 +1,7 @@
 #ifndef ALGORITHMUTILS_HPP
 #define ALGORITHMUTILS_HPP
 
-#include <iostream>
-#include <vector>
+#include "algorithms.hpp"
 
 void printAlgorithmChoosingText() {
 
