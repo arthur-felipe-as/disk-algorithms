@@ -39,27 +39,48 @@ std::vector<int> sstf(std::vector<int> requests, int startingPosition, int& tota
 
 // Algoritmo do Elevador
 std::vector<int> scan(std::vector<int> requests, int startingPosition, int& totalDistance) {
+
     std::vector<int> queue;
-    int cabecotePosition = startingPosition;
-
-    std::sort(requests.begin(), requests.end());
     
-    int split = std::lower_bound(requests.begin(), requests.end(), startingPosition) - requests.begin();
+    // As requisições têm que estar ordenadas para se saber a ordem de varredura
+    std::sort(requests.begin(), requests.end());
 
-    // Monta a ordem final
-    for (int i = split; i < requests.size(); ++i) queue.push_back(requests[i]);
-    for (int i = split - 1; i >= 0; --i) queue.push_back(requests[i]);
+    // Separa as requisições entre as que estão à esquerda e à direita do ponto inicial do cabeçote
+    std::vector<int> left, right;
+    for (int req : requests) {
 
-    // Executa o cálculo e a impressão em um único loop
-    for (int i = 0; i < queue.size(); ++i) {
-        totalDistance += std::abs(cabecotePosition - queue[i]);
-        cabecotePosition = queue[i];
+        if (req < startingPosition) {left.push_back(req);}
+        if (req >= startingPosition) {right.push_back(req);}
 
-        std::cout << "\n" << i + 1 << "º Passo:\n"
-                  << queue[i] << " adicionado à fila.\n"
-                  << "Distância percorrida acumulada: " << totalDistance << "\n" << std::endl;
     }
 
+    int cabecotePosition = startingPosition;
+    int stepCounter = 1;
+
+    for (int i = 0; i < right.size(); ++i) {
+
+        totalDistance += std::abs(cabecotePosition - right[i]);
+        queue.push_back(right[i]);
+        cabecotePosition = right[i];
+
+        std::cout << "\n" << stepCounter++ << "º Passo:\n"
+                  << right[i] << " adicionado à fila.\n"
+                  << "Distância percorrida acumulada: " << totalDistance << "\n" << std::endl;
+
+    }
+
+    for (int i = left.size() - 1; i >= 0; --i) {
+
+        totalDistance += std::abs(cabecotePosition - left[i]);
+        queue.push_back(left[i]);
+        cabecotePosition = left[i];
+
+        std::cout << "\n" << stepCounter++ << "º Passo:\n"
+                  << left[i] << " adicionado à fila.\n"
+                  << "Distância percorrida acumulada: " << totalDistance << "\n" << std::endl;
+
+    }
+    
     return queue;
 }
 
@@ -69,9 +90,11 @@ std::vector<int> c_scan(std::vector<int> requests, int startingPosition, int& to
     int cabecotePosition = startingPosition;
 
     std::sort(requests.begin(), requests.end());
+
     int split = std::lower_bound(requests.begin(), requests.end(), startingPosition) - requests.begin();
     for (int i = split; i < requests.size(); ++i) queue.push_back(requests[i]);
     for (int i = 0; i < split; ++i) queue.push_back(requests[i]);
+    
     for (int i = 0; i < queue.size(); ++i) {
         totalDistance += std::abs(cabecotePosition - queue[i]);
         cabecotePosition = queue[i];
